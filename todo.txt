@@ -1,3 +1,4 @@
+retester tout
 revoir le tokenizer de bm25 et le chunking par mot pour essayer de securiser de plus hauts porucentagses
 voir pour le max token=128
 voir pour l'arrondissement du recall
