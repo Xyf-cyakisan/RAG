@@ -21,12 +21,15 @@ class Evaluator:
                                  "comparaison between differents questions"
                                  f"IDS ('{stud_question.question_id}' != "
                                  f"'{answered_question.question_id}')")
-            for k in ks.keys():
+            min_cross = False
+            for pk, k in zip([0] + list(ks.keys()), ks.keys()):
                 key_k = k
+                if min_cross is True:
+                    ks[key_k].append(min_cross)
+                    continue
                 if k > len(stud_question.retrieved_sources):
                     k = len(stud_question.retrieved_sources)
-                to_check = stud_question.retrieved_sources[:k]
-                min_cross = False
+                to_check = stud_question.retrieved_sources[pk:k]
                 for source in to_check:
                     if (source.file_path
                        != answered_question.sources[0].file_path):
@@ -50,6 +53,7 @@ class Evaluator:
                         else:
                             if intersection / union >= 0.05:
                                 min_cross = True
+                                break
                 ks[key_k].append(min_cross)
         for key_k in ks.keys():
             ks[key_k] = round(float(len([bool for bool in ks[key_k]
