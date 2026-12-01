@@ -1,3 +1,5 @@
+from .JsonManager import JsonManager
+
 from .data_models import (MinimalSearchResults, MinimalSource,
                           RagDataset, StudentSearchResults)
 import bm25s
@@ -91,8 +93,8 @@ class Researcher:
         k: int = 10,
     ) -> None:
         dataset_file = Path(dataset_path)
-        dataset = RagDataset.model_validate_json(
-            dataset_file.read_text(encoding="utf-8")
+        dataset = JsonManager.get_json_data(
+            RagDataset, dataset_file
         )
 
         results = []

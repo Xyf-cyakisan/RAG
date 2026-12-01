@@ -1,10 +1,9 @@
-import bm25s
 import tqdm
 from transformers import pipeline, AutoModelForCausalLM, AutoTokenizer
+from .JsonManager import JsonManager
 from .data_models import (MinimalAnswer, MinimalSource,
                           StudentSearchResults, StudentSearchResultsAndAnswer)
 from pathlib import Path
-from .Researcher import Researcher
 from transformers.utils import logging
 
 
@@ -68,11 +67,10 @@ class Answerer:
 
     @staticmethod
     def get_answer_dataset(dataset_path: StudentSearchResults,
-                           retriever: bm25s.BM25,
                            chunks: list[MinimalSource]
                            ) -> StudentSearchResultsAndAnswer:
-        to_answer = StudentSearchResults.model_validate_json(
-            dataset_path.read_text(encoding="utf-8")
+        to_answer = JsonManager.get_json_data(
+            StudentSearchResults, dataset_path
         )
         minimal_answers = []
         logging.disable_progress_bar()
@@ -82,12 +80,7 @@ class Answerer:
                                   desc="Answering questions",
                                   unit="question"):
             query = question.question
-            chunks = Researcher.search(
-                query,
-                retriever,
-                chunks,
-                to_answer.k
-            )
+            chunks = question.retrieved_sources
             text_sources = []
             for source in chunks:
                 text_sources.append(Path(source.file_path).read_text(

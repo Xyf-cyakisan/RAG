@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Any
 from pydantic import BaseModel
 import json
 from .data_models import MinimalSource
@@ -33,3 +34,9 @@ class JsonManager:
         except KeyError:
             raise KeyError("Warning, 'data/processed/indices.json' all "
                            "keys not found.")
+
+    @staticmethod
+    def get_json_data(py_cls: BaseModel, file_path: Path) -> Any:
+        return py_cls.model_validate_json(
+            file_path.read_text(encoding="utf-8")
+        )
