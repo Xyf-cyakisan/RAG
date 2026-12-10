@@ -58,8 +58,8 @@ class Chunker:
             )
             if end == len_text:
                 break
-            start = (end + 1) - (max_chunk_size // 10 if max_chunk_size //
-                                 10 != 0 else 0)
+            start = (end + 1) - (max_chunk_size // 8 if max_chunk_size //
+                                 8 != 0 else 0)
             last_end = end
         return chunks
 

@@ -70,11 +70,10 @@ class Researcher:
         text_chunks = JsonManager.get_txt_chunks(chunks)
         token_chunks = [
             Researcher.tokenize(text)
-            + Researcher.tokenize(Path(source.file_path).parent.as_posix())
             + Researcher.tokenize(Path(source.file_path).name) * 10
             for source, text in zip(chunks, text_chunks)
         ]
-        retriever = bm25s.BM25(b=0.5)
+        retriever = bm25s.BM25()
         retriever.index(token_chunks)
         return Researcher.search_dataset(
             dataset_path=dataset_path,
