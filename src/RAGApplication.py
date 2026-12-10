@@ -11,10 +11,12 @@ import bm25s
 class RAGApplication:
     @staticmethod
     def index(max_chunk_size: int = 2000) -> str:
+        chunks = Chunker.get_chunks(max_chunk_size)
         JsonManager.write_in_json(
-            "data/processed/indices.json", Chunker.get_chunks(max_chunk_size)
+            "data/processed/indices.json", chunks
         )
-        return "Saved in 'data/processed/indices.json'"
+        return (f"{len(chunks)} chunks created.\nSaved in "
+                "'data/processed/indices.json'")
 
     @staticmethod
     def search(query: str, k: int = 5) -> str:
