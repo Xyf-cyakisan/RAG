@@ -14,7 +14,7 @@ from tqdm import tqdm
 
 class Researcher:
 
-    KEYWORDS_PYTHON: set[str] = {
+    __KEYWORDS_PYTHON: set[str] = {
         "def",
         "class",
         "import",
@@ -47,8 +47,10 @@ class Researcher:
 
     @staticmethod
     def tokenize(
-        texte: str, exclure_keywords: set = KEYWORDS_PYTHON, min_len: int = 3
+        texte: str, extension: str | None = None, min_len: int = 3
     ) -> list[str]:
+        exclure_keywords = (Researcher.__KEYWORDS_PYTHON if extension == ".py"
+                            else {})
         texte = re.sub(r"([a-z])([A-Z])", r"\1 \2", texte)
         texte = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1 \2", texte)
 
@@ -69,7 +71,7 @@ class Researcher:
     ) -> list[MinimalSearchResults]:
         text_chunks = JsonManager.get_txt_chunks(chunks)
         token_chunks = [
-            Researcher.tokenize(text)
+            Researcher.tokenize(text, Path(source.file_path).suffix)
             + Researcher.tokenize(Path(source.file_path).name) * 10
             for source, text in zip(chunks, text_chunks)
         ]
