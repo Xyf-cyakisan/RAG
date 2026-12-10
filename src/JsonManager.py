@@ -40,3 +40,13 @@ class JsonManager:
         return py_cls.model_validate_json(
             file_path.read_text(encoding="utf-8")
         )
+
+    @staticmethod
+    def get_txt_chunks(og_chunks: list[MinimalSource]) -> list[str]:
+        text_chunks = []
+        for chunk in og_chunks:
+            with open(chunk.file_path, "r") as file:
+                text_chunks.append(file.read()[
+                    chunk.first_character_index:
+                    chunk.last_character_index + 1])
+        return text_chunks

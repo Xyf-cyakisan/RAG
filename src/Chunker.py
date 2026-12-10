@@ -44,12 +44,8 @@ class Chunker:
         while True:
             if start + max_chunk_size - 1 >= len_text:
                 end = len_text
-            elif text[start:start + max_chunk_size].rfind(".") != -1:
-                end = start + text[start:start + max_chunk_size].rfind(".")
-                if last_end == end:
-                    end = start + max_chunk_size - 1
-            elif text[start:start + max_chunk_size].rfind(" ") != -1:
-                end = start + text[start:start + max_chunk_size].rfind(" ")
+            elif text[start:start + max_chunk_size].rfind("\n\n") != -1:
+                end = start + text[start:start + max_chunk_size].rfind("\n\n")
                 if last_end == end:
                     end = start + max_chunk_size - 1
             else:
