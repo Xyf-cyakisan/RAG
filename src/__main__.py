@@ -9,6 +9,6 @@ if __name__ == "__main__":
     except ValueError as val_err:
         print(f"ERROR: {val_err}")
         sys.exit(1)
-    except FileNotFoundError as found_err:
+    except OSError as found_err:
         print(f"ERROR: {found_err}")
         sys.exit(2)

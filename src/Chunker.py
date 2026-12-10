@@ -17,9 +17,10 @@ class Chunker:
     @staticmethod
     def get_chunks(max_chunk_size: int) -> list[MinimalSource]:
         chunks: list[MinimalSource] = []
-        for path in tqdm.tqdm([path for path in Path("data/raw").rglob("*") if
-                               path.name.endswith((".py", ".md", ".txt"))],
-                              desc="Chunking all data files", unit="file"):
+        files = sorted([path for path in Path("data/raw").rglob("*") if
+                        path.name.endswith((".py", ".md", ".txt"))])
+        for path in tqdm.tqdm(files, desc="Chunking all data files",
+                              unit="file"):
             chunks.extend(Chunker.__get_file_cutter(
                 Chunker.__get_file_type(path))(
                     path, max_chunk_size))
@@ -57,8 +58,8 @@ class Chunker:
             )
             if end == len_text:
                 break
-            start = (end + 1) - (max_chunk_size // 40 if max_chunk_size //
-                                 40 != 0 else 0)
+            start = (end + 1) - (max_chunk_size // 10 if max_chunk_size //
+                                 10 != 0 else 0)
             last_end = end
         return chunks
 

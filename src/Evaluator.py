@@ -31,6 +31,9 @@ class Evaluator:
                     k = len(stud_question.retrieved_sources)
                 to_check = stud_question.retrieved_sources[pk:k]
                 for source in to_check:
+                    if not answered_question.sources:
+                        raise ValueError(f"Question '{answered_question}'"
+                                         " has no source to check.")
                     if (source.file_path
                        != answered_question.sources[0].file_path):
                         continue
