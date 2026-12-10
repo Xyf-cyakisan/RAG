@@ -1,4 +1,4 @@
-.SILENT: install index search search_dataset
+.SILENT: install index search search_dataset answer answer_dataset evaluate clean fclean lint lint-strict
 
 MAX_CHUNK_SIZE = 2000
 K = 5

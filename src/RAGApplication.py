@@ -152,7 +152,7 @@ class RAGApplication:
         for k, percentage in zip([1, 3, 5, 10], evaluation):
             results_str += (
                 f"Recall@{k}: {percentage} "
-                f"({str(percentage)[2:]}%)"
+                f"({str(int(percentage * 100))}%)"
                 f" {"\n" if k != 10 else ""}"
             )
         return (

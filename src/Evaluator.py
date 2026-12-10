@@ -59,7 +59,6 @@ class Evaluator:
                                 break
                 ks[key_k].append(min_cross)
         for key_k in ks.keys():
-            ks[key_k] = round(float(len([bool for bool in ks[key_k]
-                                         if bool is True])
-                                    / len(ks[key_k])), 2)
+            ks[key_k] = float(ks[key_k].count(True)
+                              / len(ks[key_k]))
         return list(ks.values())
