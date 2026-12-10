@@ -26,7 +26,6 @@ class RAGApplication:
         chunks = JsonManager.get_indices()
         token_chunks = [
             Researcher.tokenize(text)
-            + Researcher.tokenize(Path(source.file_path).parent.as_posix())
             + Researcher.tokenize(Path(source.file_path).name) * 10
             for source, text in zip(chunks, JsonManager.get_txt_chunks(chunks))
         ]
@@ -89,7 +88,6 @@ class RAGApplication:
         chunks = JsonManager.get_indices()
         token_chunks = [
             Researcher.tokenize(text)
-            + Researcher.tokenize(Path(source.file_path).parent.as_posix())
             + Researcher.tokenize(Path(source.file_path).name) * 10
             for source, text in zip(chunks, JsonManager.get_txt_chunks(chunks))
         ]
