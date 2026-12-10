@@ -25,8 +25,8 @@ class RAGApplication:
         retriever = bm25s.BM25()
         chunks = JsonManager.get_indices()
         token_chunks = [
-            Researcher.tokenizer_code_avancé(text)
-            for text in Researcher.get_txt_chunks(chunks)
+            Researcher.get_tokenizer(Path(source.file_path).suffix)(text)
+            for source, text in zip(chunks, Researcher.get_txt_chunks(chunks))
         ]
         retriever.index(token_chunks)
         JsonManager.write_in_json(
@@ -62,7 +62,7 @@ class RAGApplication:
         chunks = JsonManager.get_indices()
         save_file = save_directory.as_posix() + "/" + dataset_path.name
         JsonManager.write_in_json(
-            save_directory.as_posix() + "/" + dataset_path.name,
+            save_file,
             Researcher.research_best_chunk(chunks, k, dataset_path),
         )
         return f"Saved in '{save_file}'"
@@ -76,8 +76,8 @@ class RAGApplication:
         retriever = bm25s.BM25()
         chunks = JsonManager.get_indices()
         token_chunks = [
-            Researcher.tokenizer_code_avancé(text)
-            for text in Researcher.get_txt_chunks(chunks)
+            Researcher.get_tokenizer(Path(source.file_path).suffix)(text)
+            for source, text in zip(chunks, Researcher.get_txt_chunks(chunks))
         ]
         retriever.index(token_chunks)
         best_chunks = Researcher.search(

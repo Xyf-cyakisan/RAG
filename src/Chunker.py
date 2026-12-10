@@ -48,6 +48,10 @@ class Chunker:
                 end = start + text[start:start + max_chunk_size].rfind(".")
                 if last_end == end:
                     end = start + max_chunk_size - 1
+            elif text[start:start + max_chunk_size].rfind(" ") != -1:
+                end = start + text[start:start + max_chunk_size].rfind(" ")
+                if last_end == end:
+                    end = start + max_chunk_size - 1
             else:
                 end = start + max_chunk_size - 1
             chunks.append(

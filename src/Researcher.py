@@ -1,3 +1,5 @@
+from typing import Callable
+
 from .JsonManager import JsonManager
 
 from .data_models import (MinimalSearchResults, MinimalSource,
@@ -30,7 +32,7 @@ class Researcher:
         return text_chunks
 
     @staticmethod
-    def tokenizer_code_avancé(
+    def tokenize_code(
         texte: str,
         exclure_keywords: set = KEYWORDS_PYTHON,
         min_len: int = 3
@@ -49,12 +51,28 @@ class Researcher:
         ]
 
     @staticmethod
+    def get_tokenizer(file_suffix: str) -> Callable:
+        if file_suffix == ".py":
+            return Researcher.tokenize_code
+        else:
+            return Researcher.__txt_tokenize
+
+    @staticmethod
+    def __txt_tokenize(text: str) -> list[str]:
+        return bm25s.tokenize(
+            text,
+            show_progress=False,
+            return_ids=False
+        )[0]
+
+    @staticmethod
     def research_best_chunk(chunks: list[MinimalSource], k: int,
                             dataset_path: Path
                             ) -> list[MinimalSearchResults]:
         text_chunks = Researcher.get_txt_chunks(chunks)
-        token_chunks = [Researcher.tokenizer_code_avancé(text)
-                        for text in text_chunks]
+        token_chunks = [Researcher.get_tokenizer(
+            Path(source.file_path).suffix
+        )(txt) for txt, source in zip(text_chunks, chunks)]
         retriever = bm25s.BM25()
         retriever.index(token_chunks)
         return Researcher.search_dataset(
@@ -71,7 +89,8 @@ class Researcher:
         all_chunks: list[MinimalSource],
         k: int = 5,
     ) -> list[MinimalSource]:
-        query_tokens = [Researcher.tokenizer_code_avancé(query)]
+        query_tokens = bm25s.tokenize(query, return_ids=False,
+                                      show_progress=False)
 
         indices, _ = retriever.retrieve(
             query_tokens,
