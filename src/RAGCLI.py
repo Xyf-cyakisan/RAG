@@ -8,9 +8,11 @@ from .JsonManager import JsonManager
 import bm25s
 
 
-class RAGApplication:
+class RAGCLI:
     @staticmethod
     def index(max_chunk_size: int = 2000) -> str:
+        if max_chunk_size > 2000 or max_chunk_size <= 0:
+            raise ValueError("max_chunk_size must be between 1 and 2000.")
         chunks = Chunker.get_chunks(max_chunk_size)
         JsonManager.write_in_json(
             "data/processed/indices.json", chunks
