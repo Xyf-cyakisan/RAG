@@ -1,7 +1,5 @@
+proteger les imports
 retester tout
-revoir le tokenizer de bm25 et le chunking par mot pour essayer de securiser de plus hauts porucentagses
-voir pour le max token=128
-voir pour l'arrondissement du recall
 regarde pour les regles de makefile
 transferer toutes les lectures de fichier dans JsonManager
 gestion d'erreur (K=0 tout ca tout ca)

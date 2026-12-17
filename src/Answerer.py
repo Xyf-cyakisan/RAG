@@ -3,7 +3,6 @@ from transformers import pipeline, AutoModelForCausalLM, AutoTokenizer
 from .JsonManager import JsonManager
 from .data_models import (MinimalAnswer, MinimalSource,
                           StudentSearchResults, StudentSearchResultsAndAnswer)
-from pathlib import Path
 from transformers.utils import logging
 
 
@@ -81,11 +80,7 @@ class Answerer:
                                   unit="question"):
             query = question.question
             chunks = question.retrieved_sources
-            text_sources = []
-            for source in chunks:
-                text_sources.append(Path(source.file_path).read_text(
-                )[source.first_character_index:source.last_character_index + 1]
-                )
+            text_sources = JsonManager.get_txt_chunks(chunks)
             minimal_answers.append(
                 Answerer.get_answer(question.question_id, query,
                                     chunks, text_sources,

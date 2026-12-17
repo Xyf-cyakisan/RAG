@@ -1,7 +1,9 @@
 from pathlib import Path
+import uuid
 from .Evaluator import Evaluator
 from .Answerer import Answerer
-from .data_models import MinimalSearchResults, RagDataset, StudentSearchResults
+from .data_models import (MinimalSearchResults,
+                          MinimalSource, RagDataset, StudentSearchResults)
 from .Researcher import Researcher
 from .Chunker import Chunker
 from .JsonManager import JsonManager
@@ -9,6 +11,18 @@ import bm25s
 
 
 class RAGCLI:
+    @staticmethod
+    def __set_bm25s(chunks: list[MinimalSource]) -> bm25s.BM25:
+        bm25 = bm25s.BM25()
+        text_chunks = JsonManager.get_txt_chunks(chunks)
+        token_chunks = [
+            Researcher.tokenize(text, Path(source.file_path).suffix)
+            + Researcher.tokenize(Path(source.file_path).name) * 10
+            for source, text in zip(chunks, text_chunks)
+        ]
+        bm25.index(token_chunks)
+        return bm25
+
     @staticmethod
     def index(max_chunk_size: int = 2000) -> str:
         if max_chunk_size > 2000 or max_chunk_size <= 0:
@@ -26,14 +40,8 @@ class RAGCLI:
             raise ValueError("k must be a positive integer and not 0.")
         if query == "":
             raise ValueError("Query must be a defined non empty string.")
-        retriever = bm25s.BM25()
         chunks = JsonManager.get_indices()
-        token_chunks = [
-            Researcher.tokenize(text, Path(source.file_path).suffix)
-            + Researcher.tokenize(Path(source.file_path).name) * 10
-            for source, text in zip(chunks, JsonManager.get_txt_chunks(chunks))
-        ]
-        retriever.index(token_chunks)
+        retriever = RAGCLI.__set_bm25s(chunks)
         JsonManager.write_in_json(
             Path(
                 "data/output/search_results"
@@ -75,10 +83,11 @@ class RAGCLI:
             else save_directory
         )
         chunks = JsonManager.get_indices()
+        retriever = RAGCLI.__set_bm25s(chunks)
         save_file = save_directory.as_posix() + "/" + dataset_path.name
         JsonManager.write_in_json(
             save_file,
-            Researcher.research_best_chunk(chunks, k, dataset_path),
+            Researcher.research_best_chunk(chunks, k, dataset_path, retriever)
         )
         return f"Saved in '{save_file}'"
 
@@ -88,19 +97,13 @@ class RAGCLI:
             raise ValueError("k must be a positive integer and not 0.")
         if query == "":
             raise ValueError("Query must be a defined non empty string.")
-        retriever = bm25s.BM25()
         chunks = JsonManager.get_indices()
-        token_chunks = [
-            Researcher.tokenize(text, Path(source.file_path).suffix)
-            + Researcher.tokenize(Path(source.file_path).name) * 10
-            for source, text in zip(chunks, JsonManager.get_txt_chunks(chunks))
-        ]
-        retriever.index(token_chunks)
+        retriever = RAGCLI.__set_bm25s(chunks)
         best_chunks = Researcher.search(query, retriever, chunks, k)
         text_sources = JsonManager.get_txt_chunks(best_chunks)
         tokenizer, llm = Answerer.get_tokenizer_and_llm()
         answer = Answerer.get_answer(
-            "None", query, best_chunks, text_sources, tokenizer, llm
+            str(uuid.uuid4()), query, best_chunks, text_sources, tokenizer, llm
         )
         JsonManager.write_in_json(
             "data/output/search_results_and_answer/single_query.json", answer
