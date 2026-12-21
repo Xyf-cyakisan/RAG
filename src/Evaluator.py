@@ -1,4 +1,4 @@
-from .data_models import RagDataset, StudentSearchResults
+from .data_models import AnsweredQuestion, RagDataset, StudentSearchResults
 
 
 class Evaluator:
@@ -7,7 +7,7 @@ class Evaluator:
         student_search_results: StudentSearchResults,
             given_dataset: RagDataset
                         ) -> list[float]:
-        ks = {
+        ks: dict[int, list[bool]] = {
             1: [],
             3: [],
             5: [],
@@ -21,6 +21,9 @@ class Evaluator:
                                  "comparaison between differents questions"
                                  f"IDS ('{stud_question.question_id}' != "
                                  f"'{answered_question.question_id}')")
+            if not isinstance(answered_question, AnsweredQuestion):
+                raise TypeError("dataset_path needs"
+                                " AnsweredQuestion objects.")
             min_cross = False
             for pk, k in zip([0] + list(ks.keys()), ks.keys()):
                 key_k = k
@@ -59,7 +62,8 @@ class Evaluator:
                                 min_cross = True
                                 break
                 ks[key_k].append(min_cross)
+        results = []
         for key_k in ks.keys():
-            ks[key_k] = float(ks[key_k].count(True)
-                              / len(ks[key_k]))
-        return list(ks.values())
+            results.append(float(ks[key_k].count(True)
+                           / len(ks[key_k])))
+        return results

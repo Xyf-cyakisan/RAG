@@ -1,7 +1,7 @@
 proteger les imports
 retester tout
 regarde pour les regles de makefile
-transferer toutes les lectures de fichier dans JsonManager
+transferer toutes les lectures de fichier dans FileManager
 gestion d'erreur (K=0 tout ca tout ca)
 mypy flake8
 mypy strict

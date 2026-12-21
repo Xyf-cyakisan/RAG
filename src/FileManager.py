@@ -5,11 +5,21 @@ import json
 from .data_models import MinimalSource
 
 
-class JsonManager:
+class FileManager:
     @staticmethod
-    def write_in_json(file_name: str, datas: list[BaseModel] | BaseModel
+    def read_file(file_path: Path) -> str:
+        try:
+            return file_path.read_text()
+        except FileNotFoundError:
+            raise FileNotFoundError(f"Warning, '{file_path}'"
+                                    " file not found.")
+        except PermissionError:
+            raise PermissionError(f"{file_path} file is not accessible because"
+                                  " of permissions.")
+
+    @staticmethod
+    def write_in_json(file: Path, datas: list[Any] | Any
                       ) -> None:
-        file = Path(file_name)
         file.parent.mkdir(parents=True, exist_ok=True)
         if isinstance(datas, list):
             to_dump = [data.model_dump(mode="json") for
@@ -31,15 +41,22 @@ class JsonManager:
             raise FileNotFoundError("Warning, 'data/processed/indices.json'"
                                     " file not found, please run 'make index' "
                                     "or 'python3 -m index' commands first.")
-        except KeyError:
-            raise KeyError("Warning, 'data/processed/indices.json' all "
-                           "keys not found.")
+        except PermissionError:
+            raise PermissionError("Indice file is not accessible because of "
+                                  "permissions.")
 
     @staticmethod
-    def get_json_data(py_cls: BaseModel, file_path: Path) -> Any:
-        return py_cls.model_validate_json(
-            file_path.read_text(encoding="utf-8")
-        )
+    def get_json_data(py_cls: type[BaseModel], file_path: Path) -> Any:
+        try:
+            return py_cls.model_validate_json(
+                file_path.read_text(encoding="utf-8")
+            )
+        except FileNotFoundError:
+            raise FileNotFoundError(f"Warning, '{file_path}'"
+                                    " file not found.")
+        except PermissionError:
+            raise PermissionError(f"{file_path} file is not accessible because"
+                                  " of permissions.")
 
     @staticmethod
     def get_txt_chunks(og_chunks: list[MinimalSource]) -> list[str]:

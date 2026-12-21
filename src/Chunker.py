@@ -1,13 +1,16 @@
 import ast
 from pathlib import Path
 from typing import Callable
+
+from src.FileManager import FileManager
 from .data_models import MinimalSource
 import tqdm
 
 
 class Chunker:
     @staticmethod
-    def __get_file_cutter(file_type: str) -> Callable:
+    def __get_file_cutter(file_type: str
+                          ) -> Callable[[Path, int], list[MinimalSource]]:
         return {
             "TEXT": Chunker.__cut_file,
             "MARKDOWN": Chunker.__cut_file,
@@ -38,7 +41,7 @@ class Chunker:
     @staticmethod
     def __cut_file(file: Path, max_chunk_size: int) -> list[MinimalSource]:
         chunks = []
-        text = file.read_text()
+        text = FileManager.read_file(file)
         len_text = len(text)
         start = 0
         last_end = None
@@ -66,7 +69,7 @@ class Chunker:
     @staticmethod
     def __cut_python_file(file: Path, max_chunk_size: int
                           ) -> list[MinimalSource]:
-        source = file.read_text()
+        source = FileManager.read_file(file)
         tree = ast.parse(source, filename=str(file))
         chunks: list[MinimalSource] = []
         length = [0]
@@ -79,6 +82,9 @@ class Chunker:
                 if node.decorator_list:
                     first_line = node.decorator_list[0].lineno
                 end_line = node.end_lineno
+                if not isinstance(end_line, int):
+                    raise ValueError("Unknown error encountered while"
+                                     f" cutting python file '{file}'")
                 start = length[first_line - 1]
                 end = length[end_line]
                 for chunk_s in range(start, end, max_chunk_size):

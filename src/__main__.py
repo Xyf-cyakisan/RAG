@@ -1,3 +1,4 @@
+from pydantic import ValidationError
 try:
     import sys
     import fire
@@ -15,9 +16,16 @@ if __name__ == "__main__":
         print("\033c")
         print("\nProgram stopped")
         sys.exit(130)
+    except ValidationError as vali_err:
+        for error in vali_err.errors():
+            print(f"ERROR: {error['msg']}")
+        sys.exit(0)
     except ValueError as val_err:
         print(f"ERROR: {val_err}")
         sys.exit(1)
     except OSError as found_err:
         print(f"ERROR: {found_err}")
         sys.exit(2)
+    except TypeError as ty_error:
+        print(f"ERROR: {ty_error}")
+        sys.exit(3)

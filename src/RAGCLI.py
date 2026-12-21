@@ -6,7 +6,7 @@ from .data_models import (MinimalSearchResults,
                           MinimalSource, RagDataset, StudentSearchResults)
 from .Researcher import Researcher
 from .Chunker import Chunker
-from .JsonManager import JsonManager
+from .FileManager import FileManager
 import bm25s
 
 
@@ -14,7 +14,7 @@ class RAGCLI:
     @staticmethod
     def __set_bm25s(chunks: list[MinimalSource]) -> bm25s.BM25:
         bm25 = bm25s.BM25()
-        text_chunks = JsonManager.get_txt_chunks(chunks)
+        text_chunks = FileManager.get_txt_chunks(chunks)
         token_chunks = [
             Researcher.tokenize(text, Path(source.file_path).suffix)
             + Researcher.tokenize(Path(source.file_path).name) * 10
@@ -28,8 +28,8 @@ class RAGCLI:
         if max_chunk_size > 2000 or max_chunk_size <= 0:
             raise ValueError("max_chunk_size must be between 1 and 2000.")
         chunks = Chunker.get_chunks(max_chunk_size)
-        JsonManager.write_in_json(
-            "data/processed/indices.json", chunks
+        FileManager.write_in_json(
+            Path("data/processed/indices.json"), chunks
         )
         return (f"{len(chunks)} chunks created.\nSaved in "
                 "'data/processed/indices.json'")
@@ -40,9 +40,9 @@ class RAGCLI:
             raise ValueError("k must be a positive integer and not 0.")
         if query == "":
             raise ValueError("Query must be a defined non empty string.")
-        chunks = JsonManager.get_indices()
+        chunks = FileManager.get_indices()
         retriever = RAGCLI.__set_bm25s(chunks)
-        JsonManager.write_in_json(
+        FileManager.write_in_json(
             Path(
                 "data/output/search_results"
                 "/UnansweredQuestions/single_query.json"
@@ -62,32 +62,22 @@ class RAGCLI:
 
     @staticmethod
     def search_dataset(
-        dataset_path: str = Path(
-            "data/datasets/UnansweredQuestions/" "dataset_docs_public.json"
-        ),
+        dataset_path: str = (
+            "data/datasets/UnansweredQuestions/" "dataset_docs_public.json"),
         k: int = 5,
-        save_directory: str = Path(
-            "data/output/search_results" "/UnansweredQuestions"
-        ),
-    ) -> str:
+        save_directory: str = (
+            "data/output/search_results" "/UnansweredQuestions")) -> str:
         if k <= 0:
             raise ValueError("k must be a positive integer and not 0.")
-        dataset_path = (
-            Path(dataset_path)
-            if isinstance(dataset_path, str)
-            else dataset_path
-        )
-        save_directory = (
-            Path(save_directory)
-            if isinstance(save_directory, str)
-            else save_directory
-        )
-        chunks = JsonManager.get_indices()
+        p_dataset_path = Path(dataset_path)
+        p_save_directory = Path(save_directory)
+        chunks = FileManager.get_indices()
         retriever = RAGCLI.__set_bm25s(chunks)
-        save_file = save_directory.as_posix() + "/" + dataset_path.name
-        JsonManager.write_in_json(
-            save_file,
-            Researcher.research_best_chunk(chunks, k, dataset_path, retriever)
+        save_file = p_save_directory.as_posix() + "/" + p_dataset_path.name
+        FileManager.write_in_json(
+            Path(save_file),
+            Researcher.research_best_chunk(chunks, k, p_dataset_path,
+                                           retriever)
         )
         return f"Saved in '{save_file}'"
 
@@ -97,16 +87,17 @@ class RAGCLI:
             raise ValueError("k must be a positive integer and not 0.")
         if query == "":
             raise ValueError("Query must be a defined non empty string.")
-        chunks = JsonManager.get_indices()
+        chunks = FileManager.get_indices()
         retriever = RAGCLI.__set_bm25s(chunks)
         best_chunks = Researcher.search(query, retriever, chunks, k)
-        text_sources = JsonManager.get_txt_chunks(best_chunks)
+        text_sources = FileManager.get_txt_chunks(best_chunks)
         tokenizer, llm = Answerer.get_tokenizer_and_llm()
         answer = Answerer.get_answer(
             str(uuid.uuid4()), query, best_chunks, text_sources, tokenizer, llm
         )
-        JsonManager.write_in_json(
-            "data/output/search_results_and_answer/single_query.json", answer
+        FileManager.write_in_json(
+            Path("data/output/search_results_and_answer/single_query.json"),
+            answer
         )
         return (
             answer.answer + "\n\n" + "Saved in 'data/output/"
@@ -115,41 +106,34 @@ class RAGCLI:
 
     @staticmethod
     def answer_dataset(
-        student_search_results_path: Path = Path(
+        student_search_results_path: str = (
             "data/output/search_results/"
             "UnansweredQuestions/"
             "dataset_docs_public.json"
         ),
-        save_directory: Path = Path("data/output/search_results_and_answer"),
+        save_directory: str = ("data/output/search_results_and_answer"),
     ) -> str:
-        student_search_results_path = (
-            Path(student_search_results_path)
-            if isinstance(student_search_results_path, str)
-            else student_search_results_path
-        )
-        save_directory = (
-            Path(save_directory)
-            if isinstance(save_directory, str)
-            else save_directory
-        )
-        chunks = JsonManager.get_indices()
+        p_student_search_results_path = Path(student_search_results_path)
+        p_save_directory = Path(save_directory)
+        chunks = FileManager.get_indices()
         save_file = (
-            save_directory.as_posix() + "/" + student_search_results_path.name
+            p_save_directory.as_posix() + "/" +
+            p_student_search_results_path.name
         )
-        JsonManager.write_in_json(
-            save_file,
-            Answerer.get_answer_dataset(student_search_results_path, chunks),
+        FileManager.write_in_json(
+            Path(save_file),
+            Answerer.get_answer_dataset(p_student_search_results_path, chunks),
         )
         return f"Saved in '{save_file}'"
 
     @staticmethod
-    def evaluate(student_search_results_path: Path, dataset_path: Path) -> str:
-        student_search_results_path = Path(student_search_results_path)
-        dataset_path = Path(dataset_path)
-        student_search_results = JsonManager.get_json_data(
-            StudentSearchResults, student_search_results_path
+    def evaluate(student_search_results_path: str, dataset_path: str) -> str:
+        p_student_search_results_path = Path(student_search_results_path)
+        p_dataset_path = Path(dataset_path)
+        student_search_results = FileManager.get_json_data(
+            StudentSearchResults, p_student_search_results_path
         )
-        given_dataset = JsonManager.get_json_data(RagDataset, dataset_path)
+        given_dataset = FileManager.get_json_data(RagDataset, p_dataset_path)
         evaluation = Evaluator.evaluate_sources(
             student_search_results, given_dataset
         )

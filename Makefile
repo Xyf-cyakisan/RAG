@@ -1,4 +1,4 @@
-.SILENT: install index search search_dataset answer answer_dataset evaluate clean fclean lint lint-strict
+.SILENT: install run index search search_dataset answer answer_dataset evaluate clean fclean lint lint-strict
 
 MAX_CHUNK_SIZE = 2000
 K = 5
@@ -7,9 +7,13 @@ DATASET_E_PATH = "data/datasets/AnsweredQuestions/dataset_docs_public.json"
 SAVE_DIRECTORY = "data/output/search_results/UnansweredQuestions"
 STUDENT_SEARCH_RESULTS_PATH = "data/output/search_results/UnansweredQuestions/dataset_docs_public.json"
 SAVE_A_DIRECTORY = "data/output/search_results_and_answer/"
+COMMAND = "index"
 
 install:
 	uv sync
+
+run:
+	uv run python3 -m src $(COMMAND)
 
 index:
 	uv run python3 -m src index --max_chunk_size $(MAX_CHUNK_SIZE)
@@ -49,7 +53,7 @@ fclean: clean
 	uv cache clean
 
 lint:
-	uv run python -m flake8 src && printf '\033[1;32mFlake8 all good !\033[0m\n'; uv run python -m mypy src --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs --follow-imports=silent
+	uv run python -m flake8 . && printf '\033[1;32mFlake8 all good !\033[0m\n'; uv run python -m mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs --follow-imports=silent
 
 lint-strict:
-	uv run python -m flake8 src && printf '\033[1;32mFlake8 all good !\033[0m\n'; uv run python -m mypy src --strict --follow-imports=silent
+	uv run python -m flake8 . && printf '\033[1;32mFlake8 all good !\033[0m\n'; uv run python -m mypy . --strict --follow-imports=silent

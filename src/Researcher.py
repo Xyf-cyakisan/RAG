@@ -1,4 +1,4 @@
-from .JsonManager import JsonManager
+from .FileManager import FileManager
 
 from .data_models import (
     MinimalSearchResults,
@@ -49,8 +49,9 @@ class Researcher:
     def tokenize(
         texte: str, extension: str | None = None, min_len: int = 3
     ) -> list[str]:
-        exclure_keywords = (Researcher.__KEYWORDS_PYTHON if extension == ".py"
-                            else {})
+        exclure_keywords = (
+            Researcher.__KEYWORDS_PYTHON if extension == ".py" else {}
+        )
         texte = re.sub(r"([a-z])([A-Z])", r"\1 \2", texte)
         texte = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1 \2", texte)
 
@@ -67,10 +68,12 @@ class Researcher:
 
     @staticmethod
     def research_best_chunk(
-        chunks: list[MinimalSource], k: int, dataset_path: Path,
-        retriever: bm25s.BM25
-    ) -> list[MinimalSearchResults]:
-        text_chunks = JsonManager.get_txt_chunks(chunks)
+        chunks: list[MinimalSource],
+        k: int,
+        dataset_path: Path,
+        retriever: bm25s.BM25,
+    ) -> StudentSearchResults:
+        text_chunks = FileManager.get_txt_chunks(chunks)
         token_chunks = [
             Researcher.tokenize(text, Path(source.file_path).suffix)
             + Researcher.tokenize(Path(source.file_path).name) * 10
@@ -107,13 +110,13 @@ class Researcher:
 
     @staticmethod
     def search_dataset(
-        dataset_path: str,
+        dataset_path: Path,
         retriever: bm25s.BM25,
         all_chunks: list[MinimalSource],
         k: int = 10,
-    ) -> None:
+    ) -> StudentSearchResults:
         dataset_file = Path(dataset_path)
-        dataset = JsonManager.get_json_data(RagDataset, dataset_file)
+        dataset = FileManager.get_json_data(RagDataset, dataset_file)
 
         results = []
 

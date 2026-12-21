@@ -21,3 +21,15 @@ torch = { index = "pytorch-cpu" }
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
+
+[dependency-groups]
+dev = [
+    "types-tqdm>=4.70.0.20261217",
+]
+
+[[tool.mypy.overrides]]
+module = ["fire", "bm25s"]
+ignore_missing_imports = true
+
+[tool.mypy]
+exclude = ["^moulinette/", "^data/", "^.venv/"]
