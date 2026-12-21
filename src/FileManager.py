@@ -26,8 +26,12 @@ class FileManager:
                        data in datas]
         else:
             to_dump = datas.model_dump(mode="json")
-        with open(file, "w") as output_file:
-            json.dump(to_dump, output_file, indent=4)
+        try:
+            with open(file, "w") as output_file:
+                json.dump(to_dump, output_file, indent=4)
+        except PermissionError:
+            raise PermissionError(f"'{file.as_posix()}' is not "
+                                  "accesssible because of permissions.")
 
     @staticmethod
     def get_indices() -> list[MinimalSource]:
@@ -52,10 +56,11 @@ class FileManager:
                 file_path.read_text(encoding="utf-8")
             )
         except FileNotFoundError:
-            raise FileNotFoundError(f"Warning, '{file_path}'"
+            raise FileNotFoundError(f"Warning, '{file_path.as_posix()}'"
                                     " file not found.")
         except PermissionError:
-            raise PermissionError(f"'{file_path}' file is not accessible"
+            raise PermissionError(f"'{file_path.as_posix()}' "
+                                  "file is not accessible"
                                   " because of permissions.")
 
     @staticmethod

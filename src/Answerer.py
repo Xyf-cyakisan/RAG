@@ -88,6 +88,8 @@ class Answerer:
         to_answer = FileManager.get_json_data(
             StudentSearchResults, dataset_path
         )
+        if not to_answer.search_results:
+            raise ValueError("No question to answer in dataset_path.")
         minimal_answers = []
         disable_progress_bar_fn = cast(Callable[[], None],
                                        disable_progress_bar)

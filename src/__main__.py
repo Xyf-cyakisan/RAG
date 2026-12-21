@@ -18,7 +18,7 @@ if __name__ == "__main__":
         sys.exit(130)
     except ValidationError as vali_err:
         for error in vali_err.errors():
-            print(f"ERROR: {error['msg']}")
+            print(f"ERROR: '{error["input"]}' is not valid.")
         sys.exit(0)
     except ValueError as val_err:
         print(f"ERROR: {val_err}")

@@ -25,8 +25,10 @@ class RAGCLI:
 
     @staticmethod
     def index(max_chunk_size: int = 2000) -> str:
-        if max_chunk_size > 2000 or max_chunk_size <= 0:
-            raise ValueError("max_chunk_size must be between 1 and 2000.")
+        if type(max_chunk_size) is not int:
+            raise TypeError("'max_chunk_size' must be an integer.")
+        if max_chunk_size > 2000 or max_chunk_size <= 99:
+            raise ValueError("max_chunk_size must be between 100 and 2000.")
         chunks = Chunker.get_chunks(max_chunk_size)
         FileManager.write_in_json(
             Path("data/processed/indices.json"), chunks
@@ -36,6 +38,9 @@ class RAGCLI:
 
     @staticmethod
     def search(query: str, k: int = 5) -> str:
+        if type(query) is not str or type(k) is not int:
+            raise TypeError("'query' must be a string and 'k' must"
+                            " be an integer.")
         if k <= 0:
             raise ValueError("k must be a positive integer and not 0.")
         if query == "":
@@ -67,10 +72,17 @@ class RAGCLI:
         k: int = 5,
         save_directory: str = (
             "data/output/search_results" "/UnansweredQuestions")) -> str:
+        if (type(dataset_path) is not str or
+           type(k) is not int or
+           type(save_directory) is not str):
+            raise TypeError("'dataset_path' and 'save_directory'"
+                            " must be paths, 'k' must be an integer.")
         if k <= 0:
             raise ValueError("k must be a positive integer and not 0.")
         p_dataset_path = Path(dataset_path)
         p_save_directory = Path(save_directory)
+        if not p_dataset_path.exists() or not p_save_directory.exists():
+            raise FileNotFoundError("Given paths do not exist.")
         chunks = FileManager.get_indices()
         retriever = RAGCLI.__set_bm25s(chunks)
         save_file = p_save_directory.as_posix() + "/" + p_dataset_path.name
@@ -83,6 +95,9 @@ class RAGCLI:
 
     @staticmethod
     def answer(query: str, k: int = 5) -> str:
+        if type(query) is not str or type(k) is not int:
+            raise TypeError("'query' must be a string and 'k' must"
+                            " be an integer.")
         if k <= 0:
             raise ValueError("k must be a positive integer and not 0.")
         if query == "":
@@ -113,8 +128,15 @@ class RAGCLI:
         ),
         save_directory: str = ("data/output/search_results_and_answer"),
     ) -> str:
+        if (type(student_search_results_path) is not str or
+           type(save_directory) is not str):
+            raise TypeError("'student_search_results_path' and "
+                            "'save_directory'"
+                            " must be paths.")
         p_student_search_results_path = Path(student_search_results_path)
         p_save_directory = Path(save_directory)
+        if not p_student_search_results_path.exists():
+            raise FileNotFoundError("Given path do not exist.")
         save_file = (
             p_save_directory.as_posix() + "/" +
             p_student_search_results_path.name
@@ -127,8 +149,16 @@ class RAGCLI:
 
     @staticmethod
     def evaluate(student_search_results_path: str, dataset_path: str) -> str:
+        if (type(student_search_results_path) is not str or
+           type(dataset_path) is not str):
+            raise TypeError("'student_search_results_path' and "
+                            "'dataset_path'"
+                            " must be paths.")
         p_student_search_results_path = Path(student_search_results_path)
         p_dataset_path = Path(dataset_path)
+        if (not p_dataset_path.exists() or
+           not p_student_search_results_path.exists()):
+            raise FileNotFoundError("Given paths do not exist.")
         student_search_results = FileManager.get_json_data(
             StudentSearchResults, p_student_search_results_path
         )
