@@ -14,8 +14,8 @@ class FileManager:
             raise FileNotFoundError(f"Warning, '{file_path}'"
                                     " file not found.")
         except PermissionError:
-            raise PermissionError(f"{file_path} file is not accessible because"
-                                  " of permissions.")
+            raise PermissionError(f"'{file_path}' file is not "
+                                  "accessible because of permissions.")
 
     @staticmethod
     def write_in_json(file: Path, datas: list[Any] | Any
@@ -55,15 +55,22 @@ class FileManager:
             raise FileNotFoundError(f"Warning, '{file_path}'"
                                     " file not found.")
         except PermissionError:
-            raise PermissionError(f"{file_path} file is not accessible because"
-                                  " of permissions.")
+            raise PermissionError(f"'{file_path}' file is not accessible"
+                                  " because of permissions.")
 
     @staticmethod
     def get_txt_chunks(og_chunks: list[MinimalSource]) -> list[str]:
         text_chunks = []
         for chunk in og_chunks:
-            with open(chunk.file_path, "r") as file:
-                text_chunks.append(file.read()[
-                    chunk.first_character_index:
-                    chunk.last_character_index + 1])
+            try:
+                with open(chunk.file_path, "r") as file:
+                    text_chunks.append(file.read()[
+                        chunk.first_character_index:
+                        chunk.last_character_index + 1])
+            except FileNotFoundError:
+                raise FileNotFoundError(f"Warning, '{chunk.file_path}'"
+                                        " file not found.")
+            except PermissionError:
+                raise PermissionError(f"'{chunk.file_path}' file is not "
+                                      "accessible because of permissions.")
         return text_chunks

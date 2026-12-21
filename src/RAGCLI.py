@@ -115,14 +115,13 @@ class RAGCLI:
     ) -> str:
         p_student_search_results_path = Path(student_search_results_path)
         p_save_directory = Path(save_directory)
-        chunks = FileManager.get_indices()
         save_file = (
             p_save_directory.as_posix() + "/" +
             p_student_search_results_path.name
         )
         FileManager.write_in_json(
             Path(save_file),
-            Answerer.get_answer_dataset(p_student_search_results_path, chunks),
+            Answerer.get_answer_dataset(p_student_search_results_path),
         )
         return f"Saved in '{save_file}'"
 

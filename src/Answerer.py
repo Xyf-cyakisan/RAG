@@ -83,8 +83,8 @@ class Answerer:
 
     @staticmethod
     def get_answer_dataset(
-        dataset_path: Path, chunks: list[MinimalSource]
-    ) -> StudentSearchResultsAndAnswer:
+        dataset_path: Path
+                           ) -> StudentSearchResultsAndAnswer:
         to_answer = FileManager.get_json_data(
             StudentSearchResults, dataset_path
         )
@@ -93,26 +93,24 @@ class Answerer:
                                        disable_progress_bar)
         disable_progress_bar_fn()
         tokenizer, llm = Answerer.get_tokenizer_and_llm()
-        og_chunks = chunks
         for question in tqdm.tqdm(
             to_answer.search_results,
             desc="Answering questions",
             unit="question",
         ):
             query = question.question
-            chunks = question.retrieved_sources
-            text_sources = FileManager.get_txt_chunks(chunks)
+            query_chunks = question.retrieved_sources
+            text_sources = FileManager.get_txt_chunks(query_chunks)
             minimal_answers.append(
                 Answerer.get_answer(
                     question.question_id,
                     query,
-                    chunks,
+                    query_chunks,
                     text_sources,
                     tokenizer,
                     llm,
                 )
             )
-            chunks = og_chunks
         return StudentSearchResultsAndAnswer(
             search_results=minimal_answers, k=to_answer.k
         )
