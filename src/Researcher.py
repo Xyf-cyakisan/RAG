@@ -67,27 +67,6 @@ class Researcher:
         ]
 
     @staticmethod
-    def research_best_chunk(
-        chunks: list[MinimalSource],
-        k: int,
-        dataset_path: Path,
-        retriever: bm25s.BM25,
-    ) -> StudentSearchResults:
-        text_chunks = FileManager.get_txt_chunks(chunks)
-        token_chunks = [
-            Researcher.tokenize(text, Path(source.file_path).suffix)
-            + Researcher.tokenize(Path(source.file_path).name) * 10
-            for source, text in zip(chunks, text_chunks)
-        ]
-        retriever.index(token_chunks)
-        return Researcher.search_dataset(
-            dataset_path=dataset_path,
-            retriever=retriever,
-            all_chunks=chunks,
-            k=k,
-        )
-
-    @staticmethod
     def search(
         query: str,
         retriever: bm25s.BM25,

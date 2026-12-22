@@ -1,9 +1,9 @@
 import tqdm
 from transformers import (
+    TextGenerationPipeline,
     pipeline,
     AutoModelForCausalLM,
     AutoTokenizer,
-    PreTrainedModel,
     TokenizersBackend,
     PythonBackend
     )
@@ -23,11 +23,16 @@ class Answerer:
     MODEL_NAME: str = "Qwen/Qwen3-0.6B"
 
     @staticmethod
-    def get_tokenizer_and_llm() -> tuple[TokenizersBackend | PythonBackend,
-                                         PreTrainedModel]:
+    def get_tokenizer_and_pipeline() -> tuple[TokenizersBackend |
+                                              PythonBackend,
+                                              TextGenerationPipeline]:
         tokenizer = AutoTokenizer.from_pretrained(Answerer.MODEL_NAME)
         llm = AutoModelForCausalLM.from_pretrained(Answerer.MODEL_NAME)
-        return tokenizer, llm
+        pipe = pipeline(
+            task="text-generation", model=llm, tokenizer=tokenizer,
+            device="cpu"
+        )
+        return tokenizer, pipe
 
     @staticmethod
     def get_answer(
@@ -36,7 +41,7 @@ class Answerer:
         sources: list[MinimalSource],
         text_sources: list[str],
         tokenizer: TokenizersBackend | PythonBackend,
-        model: PreTrainedModel,
+        pipe: TextGenerationPipeline
     ) -> MinimalAnswer:
         context = "\n\n".join(text_sources)
         messages = [
@@ -60,10 +65,6 @@ class Answerer:
             tokenize=False,
             add_generation_prompt=True,
             enable_thinking=False,
-        )
-        pipe = pipeline(
-            task="text-generation", model=model, tokenizer=tokenizer,
-            device="cpu"
         )
         if not isinstance(prompt, str):
             raise TypeError("Context generation failed.")
@@ -94,7 +95,7 @@ class Answerer:
         disable_progress_bar_fn = cast(Callable[[], None],
                                        disable_progress_bar)
         disable_progress_bar_fn()
-        tokenizer, llm = Answerer.get_tokenizer_and_llm()
+        tokenizer, pipe = Answerer.get_tokenizer_and_pipeline()
         for question in tqdm.tqdm(
             to_answer.search_results,
             desc="Answering questions",
@@ -110,7 +111,7 @@ class Answerer:
                     query_chunks,
                     text_sources,
                     tokenizer,
-                    llm,
+                    pipe
                 )
             )
         return StudentSearchResultsAndAnswer(

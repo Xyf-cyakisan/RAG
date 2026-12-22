@@ -41,7 +41,10 @@ class Chunker:
     @staticmethod
     def __cut_file(file: Path, max_chunk_size: int) -> list[MinimalSource]:
         chunks = []
-        text = FileManager.read_file(file)
+        try:
+            text = FileManager.read_file(file)
+        except PermissionError:
+            return []
         len_text = len(text)
         start = 0
         last_end = None
@@ -61,7 +64,7 @@ class Chunker:
             )
             if end == len_text:
                 break
-            start = (end + 1) - (max_chunk_size // 8 if max_chunk_size //
+            start = (end + 1) - ((end - start) // 8 if (end - start) //
                                  8 != 0 else 0)
             last_end = end
         return chunks
@@ -69,8 +72,14 @@ class Chunker:
     @staticmethod
     def __cut_python_file(file: Path, max_chunk_size: int
                           ) -> list[MinimalSource]:
-        source = FileManager.read_file(file)
-        tree = ast.parse(source, filename=str(file))
+        try:
+            source = FileManager.read_file(file)
+        except PermissionError:
+            return []
+        try:
+            tree = ast.parse(source, filename=str(file))
+        except SyntaxError:
+            return Chunker.__cut_file(file, max_chunk_size)
         chunks: list[MinimalSource] = []
         length = [0]
         for line in source.splitlines(keepends=True):

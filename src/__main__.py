@@ -19,13 +19,13 @@ if __name__ == "__main__":
     except ValidationError as vali_err:
         for error in vali_err.errors():
             print(f"ERROR: '{error["input"]}' is not valid.")
-        sys.exit(0)
+        sys.exit(1)
     except ValueError as val_err:
         print(f"ERROR: {val_err}")
-        sys.exit(1)
+        sys.exit(2)
     except OSError as found_err:
         print(f"ERROR: {found_err}")
-        sys.exit(2)
+        sys.exit(3)
     except TypeError as ty_error:
         print(f"ERROR: {ty_error}")
-        sys.exit(3)
+        sys.exit(4)

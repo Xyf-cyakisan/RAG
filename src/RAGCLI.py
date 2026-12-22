@@ -53,7 +53,7 @@ class RAGCLI:
                 "/UnansweredQuestions/single_query.json"
             ),
             MinimalSearchResults(
-                question_id="\\",
+                question_id=str(uuid.uuid4()),
                 question=query,
                 retrieved_sources=Researcher.search(
                     query, retriever, chunks, k
@@ -88,8 +88,8 @@ class RAGCLI:
         save_file = p_save_directory.as_posix() + "/" + p_dataset_path.name
         FileManager.write_in_json(
             Path(save_file),
-            Researcher.research_best_chunk(chunks, k, p_dataset_path,
-                                           retriever)
+            Researcher.search_dataset(p_dataset_path, retriever,
+                                      chunks, k)
         )
         return f"Saved in '{save_file}'"
 
@@ -106,9 +106,10 @@ class RAGCLI:
         retriever = RAGCLI.__set_bm25s(chunks)
         best_chunks = Researcher.search(query, retriever, chunks, k)
         text_sources = FileManager.get_txt_chunks(best_chunks)
-        tokenizer, llm = Answerer.get_tokenizer_and_llm()
+        tokenizer, pipe = Answerer.get_tokenizer_and_pipeline()
         answer = Answerer.get_answer(
-            str(uuid.uuid4()), query, best_chunks, text_sources, tokenizer, llm
+            str(uuid.uuid4()), query, best_chunks, text_sources, tokenizer,
+            pipe
         )
         FileManager.write_in_json(
             Path("data/output/search_results_and_answer/single_query.json"),
