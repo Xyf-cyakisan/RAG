@@ -2,8 +2,8 @@ from pathlib import Path
 import uuid
 from .Evaluator import Evaluator
 from .Answerer import Answerer
-from .data_models import (MinimalSearchResults,
-                          MinimalSource, RagDataset, StudentSearchResults)
+from .data_models import (MinimalSearchResults, RagDataset,
+                          StudentSearchResults)
 from .Researcher import Researcher
 from .Chunker import Chunker
 from .FileManager import FileManager
@@ -12,16 +12,8 @@ import bm25s
 
 class RAGCLI:
     @staticmethod
-    def __set_bm25s(chunks: list[MinimalSource]) -> bm25s.BM25:
-        bm25 = bm25s.BM25()
-        text_chunks = FileManager.get_txt_chunks(chunks)
-        token_chunks = [
-            Researcher.tokenize(text, Path(source.file_path).suffix)
-            + Researcher.tokenize(Path(source.file_path).name) * 10
-            for source, text in zip(chunks, text_chunks)
-        ]
-        bm25.index(token_chunks)
-        return bm25
+    def __set_bm25s() -> bm25s.BM25:
+        return bm25s.BM25.load("data/processed/bm25s")
 
     @staticmethod
     def index(max_chunk_size: int = 2000) -> str:
@@ -30,6 +22,15 @@ class RAGCLI:
         if max_chunk_size > 2000 or max_chunk_size <= 99:
             raise ValueError("max_chunk_size must be between 100 and 2000.")
         chunks = Chunker.get_chunks(max_chunk_size)
+        bm25 = bm25s.BM25()
+        text_chunks = FileManager.get_txt_chunks(chunks)
+        token_chunks = [
+            Researcher.tokenize(text, Path(source.file_path).suffix)
+            + Researcher.tokenize(Path(source.file_path).name) * 10
+            for source, text in zip(chunks, text_chunks)
+        ]
+        bm25.index(token_chunks)
+        bm25.save("data/processed/bm25s")
         FileManager.write_in_json(
             Path("data/processed/indices.json"), chunks
         )
@@ -46,7 +47,7 @@ class RAGCLI:
         if query == "":
             raise ValueError("Query must be a defined non empty string.")
         chunks = FileManager.get_indices()
-        retriever = RAGCLI.__set_bm25s(chunks)
+        retriever = RAGCLI.__set_bm25s()
         FileManager.write_in_json(
             Path(
                 "data/output/search_results"
@@ -84,7 +85,7 @@ class RAGCLI:
         if not p_dataset_path.exists() or not p_save_directory.exists():
             raise FileNotFoundError("Given paths do not exist.")
         chunks = FileManager.get_indices()
-        retriever = RAGCLI.__set_bm25s(chunks)
+        retriever = RAGCLI.__set_bm25s()
         save_file = p_save_directory.as_posix() + "/" + p_dataset_path.name
         FileManager.write_in_json(
             Path(save_file),
@@ -103,7 +104,7 @@ class RAGCLI:
         if query == "":
             raise ValueError("Query must be a defined non empty string.")
         chunks = FileManager.get_indices()
-        retriever = RAGCLI.__set_bm25s(chunks)
+        retriever = RAGCLI.__set_bm25s()
         best_chunks = Researcher.search(query, retriever, chunks, k)
         text_sources = FileManager.get_txt_chunks(best_chunks)
         tokenizer, pipe = Answerer.get_tokenizer_and_pipeline()
