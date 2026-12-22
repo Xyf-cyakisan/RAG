@@ -14,14 +14,14 @@ class Evaluator:
             return False
         intersection = max(
             0,
-            min(stud_chunk.last_character_index,
-                expected_chunk.last_character_index)
+            min(stud_chunk.last_character_index + 1,
+                expected_chunk.last_character_index + 1)
             - max(stud_chunk.first_character_index,
                   expected_chunk.first_character_index)
         )
-        length_stud = (stud_chunk.last_character_index
+        length_stud = (stud_chunk.last_character_index + 1
                        - stud_chunk.first_character_index)
-        length_answer = (expected_chunk.last_character_index
+        length_answer = (expected_chunk.last_character_index + 1
                          - expected_chunk.first_character_index)
         union = (length_answer + length_stud) - intersection
         if intersection == 0:
