@@ -1,7 +1,36 @@
-from .data_models import AnsweredQuestion, RagDataset, StudentSearchResults
+from .data_models import (
+    AnsweredQuestion,
+    MinimalSource,
+    RagDataset,
+    StudentSearchResults
+    )
 
 
 class Evaluator:
+    @staticmethod
+    def __check_intersection(stud_chunk: MinimalSource,
+                             expected_chunk: MinimalSource) -> bool:
+        if stud_chunk.file_path != expected_chunk.file_path:
+            return False
+        intersection = max(
+            0,
+            min(stud_chunk.last_character_index,
+                expected_chunk.last_character_index)
+            - max(stud_chunk.first_character_index,
+                  expected_chunk.first_character_index)
+        )
+        length_stud = (stud_chunk.last_character_index
+                       - stud_chunk.first_character_index)
+        length_answer = (expected_chunk.last_character_index
+                         - expected_chunk.first_character_index)
+        union = (length_answer + length_stud) - intersection
+        if intersection == 0:
+            return False
+        if intersection / union >= 0.05:
+            return True
+        else:
+            return False
+
     @staticmethod
     def evaluate_sources(
         student_search_results: StudentSearchResults,
@@ -38,29 +67,12 @@ class Evaluator:
                         raise ValueError("Question '"
                                          f"{answered_question.question}'"
                                          " has no source to check.")
-                    if (source.file_path
-                       != answered_question.sources[0].file_path):
-                        continue
-                    else:
-                        answer_source = answered_question.sources[0]
-                        intersection = max(
-                            0,
-                            min(source.last_character_index,
-                                answer_source.last_character_index)
-                            - max(source.first_character_index,
-                                  answer_source.first_character_index)
+                    min_cross = all(Evaluator.__check_intersection(
+                        source, expected_source) for expected_source
+                        in answered_question.sources
                         )
-                        length_stud = (source.last_character_index
-                                       - source.first_character_index)
-                        length_answer = (answer_source.last_character_index
-                                         - answer_source.first_character_index)
-                        union = (length_answer + length_stud) - intersection
-                        if intersection == 0:
-                            continue
-                        else:
-                            if intersection / union >= 0.05:
-                                min_cross = True
-                                break
+                    if min_cross:
+                        break
                 ks[key_k].append(min_cross)
         results = []
         for key_k in ks.keys():
