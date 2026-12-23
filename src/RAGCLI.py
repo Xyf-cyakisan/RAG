@@ -266,4 +266,5 @@ class RAGCLI:
                 f"({str(round(float(percentage * 100), 1))}%)"
                 f" {"\n" if k != 10 else ""}"
             )
-        return results_str
+        return (f"Questions evaluated {len(given_dataset.rag_questions)}:\n"
+                + results_str)

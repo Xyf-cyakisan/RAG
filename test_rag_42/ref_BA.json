@@ -1,0 +1,21 @@
+{
+  "rag_questions": [
+    {
+      "question_id": "180a0ad5-ad55-4ff3-a888-c0dfdb93cc9c",
+      "question": "Which HTTP method and endpoint dynamically load a LoRA adapter in vLLM?",
+      "answer": "POST /v1/load_lora_adapter",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/docs/features/lora.md",
+          "first_character_index": 5021,
+          "last_character_index": 5201
+        },
+        {
+          "file_path": "data/raw/vllm-0.10.1/docs/features/lora.md",
+          "first_character_index": 4745,
+          "last_character_index": 4969
+        }
+      ]
+    }
+  ]
+}

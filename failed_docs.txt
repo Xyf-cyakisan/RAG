@@ -1,0 +1,466 @@
+================================================================================
+QUESTION : What hardware platforms does vLLM support?
+ANSWER   : vLLM supports NVIDIA GPUs (full support), AMD GPUs, Intel GPUs, TPUs, and CPUs (x86_64/aarch64 with full support, MacOS with limited support). Additional hardware platforms are available through plugins like vllm-ascend, vllm-spyre, vllm-gaudi, and vllm-openvino.
+RECALL@5 : 0.0%
+
+SOURCES ATTENDUES :
+
+data/raw/vllm-0.10.1/docs/usage/v1_guide.md
+Position : 3311 -> 4170
+Source correcte au rang 10
+
+SOURCES TROUVEES :
+1. data/raw/vllm-0.10.1/docs/features/quantization/supported_hardware.md
+   Position : 1720 -> 2698
+   IoU : 0.0000
+2. data/raw/vllm-0.10.1/docs/features/quantization/supported_hardware.md
+   Position : 0 -> 219
+   IoU : 0.0000
+3. data/raw/vllm-0.10.1/docs/getting_started/installation/README.md
+   Position : 0 -> 1157
+   IoU : 0.0000
+4. data/raw/vllm-0.10.1/docs/getting_started/installation/cpu.md
+   Position : 8385 -> 9927
+   IoU : 0.0000
+5. data/raw/vllm-0.10.1/vllm/v1/sample/logits_processor/__init__.py
+   Position : 4792 -> 5690
+   IoU : 0.0000
+6. data/raw/vllm-0.10.1/docs/features/quantization/bitblas.md
+   Position : 0 -> 1671
+   IoU : 0.0000
+7. data/raw/vllm-0.10.1/tests/quantization/test_fp8.py
+   Position : 3915 -> 5914
+   IoU : 0.0000
+8. data/raw/vllm-0.10.1/tests/quantization/test_ptpc_fp8.py
+   Position : 534 -> 2449
+   IoU : 0.0000
+9. data/raw/vllm-0.10.1/docs/features/spec_decode.md
+   Position : 12039 -> 13766
+   IoU : 0.0000
+10. data/raw/vllm-0.10.1/docs/usage/v1_guide.md
+   Position : 3074 -> 4996
+   IoU : 0.4469
+================================================================================
+QUESTION : Where can I find information about using generative models in vLLM?
+ANSWER   : Information about using generative models in vLLM can be found on the generative models page, as referenced in the supported models documentation.
+RECALL@5 : 0.0%
+
+SOURCES ATTENDUES :
+
+data/raw/vllm-0.10.1/docs/models/supported_models.md
+Position : 12252 -> 12366
+Source correcte au rang 6
+
+SOURCES TROUVEES :
+1. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 34149 -> 35122
+   IoU : 0.0000
+2. data/raw/vllm-0.10.1/docs/models/generative_models.md
+   Position : 4683 -> 5590
+   IoU : 0.0000
+3. data/raw/vllm-0.10.1/docs/models/generative_models.md
+   Position : 3068 -> 4932
+   IoU : 0.0000
+4. data/raw/vllm-0.10.1/docs/models/generative_models.md
+   Position : 1681 -> 3317
+   IoU : 0.0000
+5. data/raw/vllm-0.10.1/docs/models/generative_models.md
+   Position : 0 -> 1930
+   IoU : 0.0000
+6. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 11292 -> 12652
+   IoU : 0.0838
+7. data/raw/vllm-0.10.1/CONTRIBUTING.md
+   Position : 0 -> 140
+   IoU : 0.0000
+8. data/raw/vllm-0.10.1/tests/models/language/pooling/test_gritlm.py
+   Position : 4060 -> 4858
+   IoU : 0.0000
+9. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 6455 -> 8195
+   IoU : 0.0000
+10. data/raw/vllm-0.10.1/docs/contributing/profiling.md
+   Position : 0 -> 1978
+   IoU : 0.0000
+================================================================================
+QUESTION : Which model architectures support tensor parallelism in vLLM for the Llama family of models?
+ANSWER   : The `LlamaForCausalLM` architecture supports tensor parallelism for Llama models including Llama 3.1, Llama 3, Llama 2, LLaMA, and Yi variants in vLLM's supported models documentation.
+RECALL@5 : 0.0%
+
+SOURCES ATTENDUES :
+
+data/raw/vllm-0.10.1/docs/models/supported_models.md
+Position : 17942 -> 19791
+Bon fichier, mais mauvais passage
+
+SOURCES TROUVEES :
+1. data/raw/vllm-0.10.1/docs/configuration/optimization.md
+   Position : 4822 -> 6669
+   IoU : 0.0000
+2. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 30712 -> 32658
+   IoU : 0.0000
+3. data/raw/vllm-0.10.1/docs/configuration/optimization.md
+   Position : 3187 -> 5071
+   IoU : 0.0000
+4. data/raw/vllm-0.10.1/docs/contributing/model/basic.md
+   Position : 3243 -> 4564
+   IoU : 0.0000
+5. data/raw/vllm-0.10.1/docs/configuration/model_resolution.md
+   Position : 0 -> 988
+   IoU : 0.0000
+6. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 22903 -> 24866
+   IoU : 0.0000
+7. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 48326 -> 50161
+   IoU : 0.0000
+8. data/raw/vllm-0.10.1/docs/features/spec_decode.md
+   Position : 6521 -> 8408
+   IoU : 0.0000
+9. data/raw/vllm-0.10.1/docs/features/quantization/bitblas.md
+   Position : 0 -> 1671
+   IoU : 0.0000
+10. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 29058 -> 30961
+   IoU : 0.0000
+================================================================================
+QUESTION : What are the three main usage patterns supported by vLLM?
+ANSWER   : vLLM supports three main usage patterns: Inference and Serving (running a single model instance), Deployment (scaling up model instances for production), and Training (training or fine-tuning models).
+RECALL@5 : 0.0%
+
+SOURCES ATTENDUES :
+
+data/raw/vllm-0.10.1/docs/usage/README.md
+Position : 0 -> 434
+Source correcte au rang 7
+
+SOURCES TROUVEES :
+1. data/raw/vllm-0.10.1/docs/configuration/README.md
+   Position : 0 -> 335
+   IoU : 0.0000
+2. data/raw/vllm-0.10.1/docs/design/multiprocessing.md
+   Position : 4823 -> 6612
+   IoU : 0.0000
+3. data/raw/vllm-0.10.1/docs/features/quantization/fp8.md
+   Position : 0 -> 1905
+   IoU : 0.0000
+4. data/raw/vllm-0.10.1/docs/deployment/frameworks/haystack.md
+   Position : 1427 -> 2338
+   IoU : 0.0000
+5. data/raw/vllm-0.10.1/docs/usage/troubleshooting.md
+   Position : 9367 -> 11083
+   IoU : 0.0000
+6. data/raw/vllm-0.10.1/docs/serving/openai_compatible_server.md
+   Position : 26048 -> 27921
+   IoU : 0.0000
+7. data/raw/vllm-0.10.1/docs/usage/README.md
+   Position : 0 -> 435
+   IoU : 0.9977
+8. data/raw/vllm-0.10.1/docs/usage/usage_stats.md
+   Position : 0 -> 1994
+   IoU : 0.0000
+9. data/raw/vllm-0.10.1/vllm/entrypoints/cli/benchmark/main.py
+   Position : 520 -> 1960
+   IoU : 0.0000
+10. data/raw/vllm-0.10.1/docs/examples/README.md
+   Position : 0 -> 424
+   IoU : 0.0000
+================================================================================
+QUESTION : How do you serve a model with audio input support in vLLM?
+ANSWER   : Use the `vllm serve` command with an audio-capable model, such as `vllm serve fixie-ai/ultravox-v0_5-llama-3_2-1b`, which launches an OpenAI-compatible server that supports audio inputs according to the OpenAI Audio API.
+RECALL@5 : 0.0%
+
+SOURCES ATTENDUES :
+
+data/raw/vllm-0.10.1/docs/features/multimodal_inputs.md
+Position : 17286 -> 19281
+Fichier absent des resultats
+
+SOURCES TROUVEES :
+1. data/raw/vllm-0.10.1/docs/features/quantization/gguf.md
+   Position : 1574 -> 3490
+   IoU : 0.0000
+2. data/raw/vllm-0.10.1/docs/features/lora.md
+   Position : 12895 -> 14853
+   IoU : 0.0000
+3. data/raw/vllm-0.10.1/docs/contributing/README.md
+   Position : 0 -> 1898
+   IoU : 0.0000
+4. data/raw/vllm-0.10.1/docs/features/quantization/gguf.md
+   Position : 0 -> 1823
+   IoU : 0.0000
+5. data/raw/vllm-0.10.1/docs/contributing/model/basic.md
+   Position : 5903 -> 7705
+   IoU : 0.0000
+6. data/raw/vllm-0.10.1/docs/models/extensions/tensorizer.md
+   Position : 1606 -> 3575
+   IoU : 0.0000
+7. data/raw/vllm-0.10.1/docs/deployment/frameworks/litellm.md
+   Position : 0 -> 1994
+   IoU : 0.0000
+8. data/raw/vllm-0.10.1/docs/models/pooling_models.md
+   Position : 8325 -> 10267
+   IoU : 0.0000
+9. data/raw/vllm-0.10.1/docs/serving/openai_compatible_server.md
+   Position : 26048 -> 27921
+   IoU : 0.0000
+10. data/raw/vllm-0.10.1/docs/features/lora.md
+   Position : 1633 -> 3466
+   IoU : 0.0000
+================================================================================
+QUESTION : What model architectures does vLLM support for GPT-2 models?
+ANSWER   : vLLM supports GPT-2 models through the `GPT2LMHeadModel` architecture, including variants like `gpt2` and `gpt2-xl`, with support for LoRA adapters and quantization as documented in the supported models list.
+RECALL@5 : 0.0%
+
+SOURCES ATTENDUES :
+
+data/raw/vllm-0.10.1/docs/models/supported_models.md
+Position : 16232 -> 18112
+Source correcte au rang 7
+
+SOURCES TROUVEES :
+1. data/raw/vllm-0.10.1/docs/configuration/model_resolution.md
+   Position : 0 -> 988
+   IoU : 0.0000
+2. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 0 -> 1697
+   IoU : 0.0000
+3. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 43424 -> 45109
+   IoU : 0.0000
+4. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 30712 -> 32658
+   IoU : 0.0000
+5. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 44860 -> 46853
+   IoU : 0.0000
+6. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 22903 -> 24866
+   IoU : 0.0000
+7. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 15903 -> 17902
+   IoU : 0.7560
+8. data/raw/vllm-0.10.1/docs/models/pooling_models.md
+   Position : 8325 -> 10267
+   IoU : 0.0000
+9. data/raw/vllm-0.10.1/docs/models/pooling_models.md
+   Position : 0 -> 1965
+   IoU : 0.0000
+10. data/raw/vllm-0.10.1/docs/usage/troubleshooting.md
+   Position : 12445 -> 13977
+   IoU : 0.0000
+================================================================================
+QUESTION : How do you build a vLLM wheel from source for CUDA GPU installations?
+ANSWER   : To build a vLLM wheel from source for CUDA GPU installations, you need to use the build-wheel-from-source process as documented in the vLLM CUDA installation guide.
+RECALL@5 : 0.0%
+
+SOURCES ATTENDUES :
+
+data/raw/vllm-0.10.1/docs/getting_started/installation/gpu/cuda.inc.md
+Position : 5696 -> 5736
+Passage partiellement trouve, IoU insuffisante
+
+SOURCES TROUVEES :
+1. data/raw/vllm-0.10.1/docs/getting_started/installation/gpu/cuda.inc.md
+   Position : 6495 -> 8295
+   IoU : 0.0000
+2. data/raw/vllm-0.10.1/docs/getting_started/installation/gpu.md
+   Position : 1729 -> 3178
+   IoU : 0.0000
+3. data/raw/vllm-0.10.1/docs/contributing/ci/update_pytorch_version.md
+   Position : 5017 -> 6837
+   IoU : 0.0000
+4. data/raw/vllm-0.10.1/docs/getting_started/installation/gpu.md
+   Position : 0 -> 1978
+   IoU : 0.0000
+5. data/raw/vllm-0.10.1/docs/deployment/docker.md
+   Position : 1711 -> 3534
+   IoU : 0.0000
+6. data/raw/vllm-0.10.1/docs/getting_started/installation/gpu/xpu.inc.md
+   Position : 0 -> 1963
+   IoU : 0.0000
+7. data/raw/vllm-0.10.1/docs/getting_started/installation/gpu/cuda.inc.md
+   Position : 4766 -> 6744
+   IoU : 0.0202
+8. data/raw/vllm-0.10.1/docs/getting_started/installation/cpu/arm.inc.md
+   Position : 0 -> 1637
+   IoU : 0.0000
+9. data/raw/vllm-0.10.1/docs/getting_started/installation/gpu/rocm.inc.md
+   Position : 4698 -> 6515
+   IoU : 0.0000
+10. data/raw/vllm-0.10.1/docs/getting_started/installation/cpu/apple.inc.md
+   Position : 0 -> 1915
+   IoU : 0.0000
+================================================================================
+QUESTION : What is the minimum vLLM version required for P2P NCCL connector functionality?
+ANSWER   : The minimum vLLM version required for P2P NCCL connector functionality is 0.9.2, which can be installed using `pip install "vllm>=0.9.2"`.
+RECALL@5 : 0.0%
+
+SOURCES ATTENDUES :
+
+data/raw/vllm-0.10.1/docs/design/p2p_nccl_connector.md
+Position : 9005 -> 9060
+Passage partiellement trouve, IoU insuffisante
+
+SOURCES TROUVEES :
+1. data/raw/vllm-0.10.1/docs/design/p2p_nccl_connector.md
+   Position : 8842 -> 10805
+   IoU : 0.0280
+2. data/raw/vllm-0.10.1/docs/design/p2p_nccl_connector.md
+   Position : 5829 -> 7577
+   IoU : 0.0000
+3. data/raw/vllm-0.10.1/docs/design/p2p_nccl_connector.md
+   Position : 1550 -> 3085
+   IoU : 0.0000
+4. data/raw/vllm-0.10.1/docs/design/p2p_nccl_connector.md
+   Position : 4161 -> 6078
+   IoU : 0.0000
+5. data/raw/vllm-0.10.1/vllm/distributed/kv_transfer/kv_connector/v1/p2p/p2p_nccl_connector.py
+   Position : 8335 -> 10334
+   IoU : 0.0000
+6. data/raw/vllm-0.10.1/docs/design/p2p_nccl_connector.md
+   Position : 2836 -> 4410
+   IoU : 0.0000
+7. data/raw/vllm-0.10.1/docs/design/p2p_nccl_connector.md
+   Position : 7328 -> 9091
+   IoU : 0.0312
+8. data/raw/vllm-0.10.1/docs/design/p2p_nccl_connector.md
+   Position : 0 -> 1799
+   IoU : 0.0000
+9. data/raw/vllm-0.10.1/vllm/distributed/kv_transfer/kv_connector/v1/p2p/p2p_nccl_connector.py
+   Position : 10335 -> 12334
+   IoU : 0.0000
+10. data/raw/vllm-0.10.1/vllm/distributed/kv_transfer/kv_connector/v1/p2p/p2p_nccl_connector.py
+   Position : 2335 -> 4334
+   IoU : 0.0000
+================================================================================
+QUESTION : What are the two ways to format input when making requests to vLLM's classify endpoint?
+ANSWER   : You can pass input to the vLLM classify endpoint either as an array of strings or as a single string directly to the `input` field in the OpenAI-compatible server.
+RECALL@5 : 0.0%
+
+SOURCES ATTENDUES :
+
+data/raw/vllm-0.10.1/docs/serving/openai_compatible_server.md
+Position : 16632 -> 18629
+Bon fichier, mais mauvais passage
+
+SOURCES TROUVEES :
+1. data/raw/vllm-0.10.1/docs/serving/openai_compatible_server.md
+   Position : 5830 -> 7632
+   IoU : 0.0000
+2. data/raw/vllm-0.10.1/docs/design/metrics.md
+   Position : 0 -> 1118
+   IoU : 0.0000
+3. data/raw/vllm-0.10.1/vllm/entrypoints/llm.py
+   Position : 63099 -> 65098
+   IoU : 0.0000
+4. data/raw/vllm-0.10.1/docs/contributing/README.md
+   Position : 0 -> 1898
+   IoU : 0.0000
+5. data/raw/vllm-0.10.1/examples/offline_inference/openai_batch/README.md
+   Position : 10078 -> 12014
+   IoU : 0.0000
+6. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 27799 -> 29307
+   IoU : 0.0000
+7. data/raw/vllm-0.10.1/docs/serving/openai_compatible_server.md
+   Position : 4177 -> 6079
+   IoU : 0.0000
+8. data/raw/vllm-0.10.1/vllm/v1/worker/tpu_model_runner.py
+   Position : 14693 -> 16692
+   IoU : 0.0000
+9. data/raw/vllm-0.10.1/docs/features/multimodal_inputs.md
+   Position : 0 -> 1970
+   IoU : 0.0000
+10. data/raw/vllm-0.10.1/examples/offline_inference/qwen3_reranker.py
+   Position : 2551 -> 3401
+   IoU : 0.0000
+================================================================================
+QUESTION : Which vLLM model architectures support LoRA fine-tuning?
+ANSWER   : In vLLM's supported models documentation, the following architectures support LoRA fine-tuning: AquilaForCausalLM (Aquila models), ArceeForCausalLM (Arcee AFM models), BaiChuanForCausalLM (Baichuan models), BailingMoeForCausalLM (Ling models), BambaForCausalLM (Bamba models), ChatGLMModel/ChatGLMForConditionalGeneration (ChatGLM models), CohereForCausalLM/Cohere2ForCausalLM (Command-R models), and DeciLMForCausalLM (DeciLM models).
+RECALL@5 : 0.0%
+
+SOURCES ATTENDUES :
+
+data/raw/vllm-0.10.1/docs/models/supported_models.md
+Position : 12654 -> 14537
+Bon fichier, mais mauvais passage
+
+SOURCES TROUVEES :
+1. data/raw/vllm-0.10.1/docs/configuration/model_resolution.md
+   Position : 0 -> 988
+   IoU : 0.0000
+2. data/raw/vllm-0.10.1/docs/getting_started/installation/cpu.md
+   Position : 8385 -> 9927
+   IoU : 0.0000
+3. data/raw/vllm-0.10.1/vllm/entrypoints/openai/protocol.py
+   Position : 3616 -> 4129
+   IoU : 0.0000
+4. data/raw/vllm-0.10.1/vllm/model_executor/models/utils.py
+   Position : 10802 -> 11627
+   IoU : 0.0000
+5. data/raw/vllm-0.10.1/docs/models/supported_models.md
+   Position : 22903 -> 24866
+   IoU : 0.0000
+6. data/raw/vllm-0.10.1/vllm/model_executor/models/registry.py
+   Position : 27340 -> 29339
+   IoU : 0.0000
+7. data/raw/vllm-0.10.1/vllm/model_executor/models/registry.py
+   Position : 23340 -> 25339
+   IoU : 0.0000
+8. data/raw/vllm-0.10.1/docs/training/trl.md
+   Position : 0 -> 1079
+   IoU : 0.0000
+9. data/raw/vllm-0.10.1/docs/getting_started/installation/gpu/rocm.inc.md
+   Position : 4698 -> 6515
+   IoU : 0.0000
+10. data/raw/vllm-0.10.1/vllm/config/__init__.py
+   Position : 31149 -> 33148
+   IoU : 0.0000
+================================================================================
+QUESTION : Where can I find a complete example of structured outputs in vLLM online serving?
+ANSWER   : A full example of structured outputs for online serving can be found in the vLLM documentation at examples/online_serving/structured_outputs.md.
+RECALL@5 : 0.0%
+
+SOURCES ATTENDUES :
+
+data/raw/vllm-0.10.1/docs/features/structured_outputs.md
+Position : 5461 -> 5535
+Passage partiellement trouve, IoU insuffisante
+
+SOURCES TROUVEES :
+1. data/raw/vllm-0.10.1/docs/features/structured_outputs.md
+   Position : 10626 -> 11964
+   IoU : 0.0000
+2. data/raw/vllm-0.10.1/docs/features/structured_outputs.md
+   Position : 4812 -> 6727
+   IoU : 0.0386
+3. data/raw/vllm-0.10.1/examples/online_serving/structured_outputs/README.md
+   Position : 0 -> 1462
+   IoU : 0.0000
+4. data/raw/vllm-0.10.1/docs/features/structured_outputs.md
+   Position : 0 -> 1847
+   IoU : 0.0000
+5. data/raw/vllm-0.10.1/docs/features/structured_outputs.md
+   Position : 6478 -> 8455
+   IoU : 0.0000
+6. data/raw/vllm-0.10.1/docs/features/structured_outputs.md
+   Position : 3346 -> 5061
+   IoU : 0.0000
+7. data/raw/vllm-0.10.1/docs/features/structured_outputs.md
+   Position : 9014 -> 10875
+   IoU : 0.0000
+8. data/raw/vllm-0.10.1/benchmarks/benchmark_serving_structured_output.py
+   Position : 30387 -> 32386
+   IoU : 0.0000
+9. data/raw/vllm-0.10.1/docs/design/arch_overview.md
+   Position : 1701 -> 3571
+   IoU : 0.0000
+10. data/raw/vllm-0.10.1/docs/features/structured_outputs.md
+   Position : 1598 -> 3595
+   IoU : 0.0000
+================================================================================
+Questions evaluees : 100
+Questions en echec : 11
+Recall@5 : 89.00%
