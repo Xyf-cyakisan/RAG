@@ -105,10 +105,11 @@ uv run python -m src <command> [options]
 ```
 
 Run commands from the repository root so the project's relative data paths
-resolve correctly. `search_dataset` requires its destination directory to
-exist before it is run. Single-query `search` and `answer` write to their
-configured-in-code default output locations; dataset commands accept their
-input and output paths as CLI options.
+resolve correctly. The `search`, `answer`, `search_dataset`, and
+`answer_dataset` commands accept a `--save_directory` option; output
+directories are created automatically. Single-query commands write their
+result to `single_query.json` inside the selected directory. Dataset commands
+also accept CLI options for their input paths.
 
 ## Example usage
 
@@ -131,18 +132,16 @@ make index MAX_CHUNK_SIZE=1500
 ### 2. Search a single question
 
 ```bash
-uv run python -m src search "How do I load a LoRA adapter?" --k 5
+uv run python -m src search "How do I load a LoRA adapter?" \
+  --k 5 \
+  --save_directory data/output/search_results/UnansweredQuestions
 ```
 
-The JSON result is written to
-`data/output/search_results/UnansweredQuestions/single_query.json`.
+The result is written to `single_query.json` in the selected directory.
 
 ### 3. Search a whole dataset
 
-Create a dataset-specific output directory first:
-
 ```bash
-mkdir -p data/output/search_results/UnansweredQuestions
 uv run python -m src search_dataset \
   --dataset_path data/datasets/UnansweredQuestions/dataset_docs_public.json \
   --k 10 \
@@ -162,7 +161,9 @@ filename do not overwrite each other's results.
 For one question:
 
 ```bash
-uv run python -m src answer "How do I load a LoRA adapter?" --k 5
+uv run python -m src answer "How do I load a LoRA adapter?" \
+  --k 5 \
+  --save_directory data/output/search_results_and_answer/UnansweredQuestions
 ```
 
 For a dataset of search results:

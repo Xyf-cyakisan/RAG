@@ -1,4 +1,4 @@
-.SILENT: install run index search search_dataset answer answer_dataset evaluate clean fclean lint lint-strict
+.SILENT: install run index search search_dataset answer answer_dataset evaluate clean fclean lint lint-strict debug
 
 MAX_CHUNK_SIZE = 2000
 K = 5
@@ -19,13 +19,13 @@ index:
 	uv run python3 -m src index --max_chunk_size $(MAX_CHUNK_SIZE)
 
 search:
-	uv run python3 -m src search "$(QUERY)" --k $(K)
+	uv run python3 -m src search "$(QUERY)" --k $(K) --save_directory $(SAVE_DIRECTORY)
 
 search_dataset:
 	uv run python3 -m src search_dataset --dataset_path "$(DATASET_PATH)" --k $(K) --save_directory "$(SAVE_DIRECTORY)"
 
 answer:
-	uv run python3 -m src answer "$(QUERY)" --k $(K)
+	uv run python3 -m src answer "$(QUERY)" --k $(K) --save_directory $(SAVE_A_DIRECTORY)
 
 answer_dataset:
 	uv run python3 -m src answer_dataset  --student_search_results_path "$(STUDENT_SEARCH_RESULTS_PATH)" --save_directory "$(SAVE_A_DIRECTORY)"
@@ -57,3 +57,6 @@ lint:
 
 lint-strict:
 	uv run python -m flake8 . && printf '\033[1;32mFlake8 all good !\033[0m\n'; uv run python -m mypy . --strict --follow-imports=silent
+
+debug:
+	uv run python -m pdb -m src $(COMMAND)

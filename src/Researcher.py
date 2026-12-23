@@ -13,6 +13,7 @@ from tqdm import tqdm
 
 
 class Researcher:
+    """Tokenize questions and retrieve relevant corpus chunks with BM25."""
 
     __KEYWORDS_PYTHON: set[str] = {
         "def",
@@ -49,6 +50,16 @@ class Researcher:
     def tokenize(
         texte: str, extension: str | None = None, min_len: int = 3
     ) -> list[str]:
+        """Normalize text into searchable tokens.
+
+        Args:
+            texte: Text to tokenize.
+            extension: Optional file extension for language-specific filters.
+            min_len: Minimum accepted token length.
+
+        Returns:
+            Lowercase tokens that pass the length and keyword filters.
+        """
         exclure_keywords = (
             Researcher.__KEYWORDS_PYTHON if extension == ".py" else {}
         )
@@ -73,6 +84,17 @@ class Researcher:
         all_chunks: list[MinimalSource],
         k: int = 5,
     ) -> list[MinimalSource]:
+        """Retrieve the top-k source locations for a query.
+
+        Args:
+            query: Question or text to search for.
+            retriever: Indexed BM25 retriever.
+            all_chunks: Source metadata ordered like the indexed documents.
+            k: Maximum number of results to return.
+
+        Returns:
+            Retrieved source locations in ranking order.
+        """
         query_tokens = [Researcher.tokenize(query)]
 
         indices, _ = retriever.retrieve(
@@ -94,6 +116,17 @@ class Researcher:
         all_chunks: list[MinimalSource],
         k: int = 10,
     ) -> StudentSearchResults:
+        """Search every question in a JSON dataset.
+
+        Args:
+            dataset_path: Path to a dataset of unanswered questions.
+            retriever: Indexed BM25 retriever.
+            all_chunks: Source metadata ordered like the indexed documents.
+            k: Maximum number of results to return per question.
+
+        Returns:
+            Search results with question identifiers and retrieved sources.
+        """
         dataset_file = Path(dataset_path)
         dataset = FileManager.get_json_data(RagDataset, dataset_file)
 

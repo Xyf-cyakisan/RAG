@@ -7,9 +7,20 @@ from .data_models import (
 
 
 class Evaluator:
+    """Measure retrieval quality against annotated source locations."""
+
     @staticmethod
     def __check_intersection(stud_chunk: MinimalSource,
                              expected_chunk: MinimalSource) -> bool:
+        """Check whether two source spans overlap enough to count as a hit.
+
+        Args:
+            stud_chunk: Retrieved source location.
+            expected_chunk: Reference source location.
+
+        Returns:
+            Whether the spans share a file and have an IoU of at least 0.05.
+        """
         if stud_chunk.file_path != expected_chunk.file_path:
             return False
         intersection = max(
@@ -36,7 +47,22 @@ class Evaluator:
         student_search_results: StudentSearchResults,
             given_dataset: RagDataset
                         ) -> list[float]:
-        ks: dict[int, list[bool]] = {
+        """Calculate mean per-question source recall at k values 1, 3, 5, 10.
+
+        Args:
+            student_search_results: Retrieved sources for each question.
+            given_dataset: Questions and their expected source locations.
+
+        Returns:
+            Recall scores ordered by k: 1, 3, 5, and 10.
+
+        Raises:
+            ValueError: If paired question identifiers do not match.
+            TypeError: If a reference question is not answered.
+        """
+        if not given_dataset.rag_questions:
+            raise ValueError("No given questions to check")
+        ks: dict[int, list[float]] = {
             1: [],
             3: [],
             5: [],
@@ -54,28 +80,30 @@ class Evaluator:
                 raise TypeError("dataset_path needs"
                                 " AnsweredQuestion objects.")
             min_cross = False
-            for pk, k in zip([0] + list(ks.keys()), ks.keys()):
+            for k in ks.keys():
                 key_k = k
-                if min_cross is True:
-                    ks[key_k].append(min_cross)
-                    continue
                 if k > len(stud_question.retrieved_sources):
                     k = len(stud_question.retrieved_sources)
-                to_check = stud_question.retrieved_sources[pk:k]
-                for source in to_check:
-                    if not answered_question.sources:
-                        raise ValueError("Question '"
-                                         f"{answered_question.question}'"
-                                         " has no source to check.")
-                    min_cross = all(Evaluator.__check_intersection(
-                        source, expected_source) for expected_source
-                        in answered_question.sources
+                to_check = stud_question.retrieved_sources[:k]
+                if not answered_question.sources:
+                    ks[key_k].append(True)
+                    continue
+                all_passed = []
+                for expected_source in answered_question.sources:
+                    min_cross = any(Evaluator.__check_intersection(
+                        source, expected_source) for source
+                        in to_check
                         )
-                    if min_cross:
-                        break
-                ks[key_k].append(min_cross)
+                    all_passed.append(min_cross)
+                ks[key_k].append(float(all_passed.count(True)
+                                       / len(all_passed)))
         results = []
+        if (len(student_search_results.search_results)
+           < len(given_dataset.rag_questions)):
+            rest = given_dataset.rag_questions[len(ks[3]):]
+            for key_k in ks.keys():
+                ks[key_k].extend([0] * len(rest))
         for key_k in ks.keys():
-            results.append(float(ks[key_k].count(True)
-                           / len(ks[key_k])))
+            results.append(float(sum(ks[key_k])
+                                 / len(ks[key_k])))
         return results

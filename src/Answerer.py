@@ -20,12 +20,19 @@ from pathlib import Path
 
 
 class Answerer:
+    """Generate answers grounded in retrieved source text."""
+
     MODEL_NAME: str = "Qwen/Qwen3-0.6B"
 
     @staticmethod
     def get_tokenizer_and_pipeline() -> tuple[TokenizersBackend |
                                               PythonBackend,
                                               TextGenerationPipeline]:
+        """Load the tokenizer and CPU text-generation pipeline.
+
+        Returns:
+            The tokenizer and the configured text-generation pipeline.
+        """
         tokenizer = AutoTokenizer.from_pretrained(Answerer.MODEL_NAME)
         llm = AutoModelForCausalLM.from_pretrained(Answerer.MODEL_NAME)
         pipe = pipeline(
@@ -43,6 +50,22 @@ class Answerer:
         tokenizer: TokenizersBackend | PythonBackend,
         pipe: TextGenerationPipeline
     ) -> MinimalAnswer:
+        """Generate an answer using the supplied retrieved source text.
+
+        Args:
+            question_id: Identifier to include in the answer result.
+            query: User question to answer.
+            sources: Retrieved source locations associated with the answer.
+            text_sources: Text content corresponding to the source locations.
+            tokenizer: Tokenizer used to format the model prompt.
+            pipe: Text-generation pipeline used to generate the answer.
+
+        Returns:
+            The generated answer and its question and source metadata.
+
+        Raises:
+            TypeError: If the tokenizer does not produce a string prompt.
+        """
         context = "\n\n".join(text_sources)
         messages = [
             {
@@ -86,6 +109,17 @@ class Answerer:
     def get_answer_dataset(
         dataset_path: Path
                            ) -> StudentSearchResultsAndAnswer:
+        """Generate answers for every question in a search-results file.
+
+        Args:
+            dataset_path: JSON file containing student search results.
+
+        Returns:
+            Search results augmented with generated answers.
+
+        Raises:
+            ValueError: If the file contains no questions to answer.
+        """
         to_answer = FileManager.get_json_data(
             StudentSearchResults, dataset_path
         )

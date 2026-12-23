@@ -8,9 +8,22 @@ import tqdm
 
 
 class Chunker:
+    """Split supported source files into indexed character-range chunks."""
+
     @staticmethod
     def __get_file_cutter(file_type: str
                           ) -> Callable[[Path, int], list[MinimalSource]]:
+        """Select the chunking function for a file type.
+
+        Args:
+            file_type: File category, such as ``PYTHON`` or ``MARKDOWN``.
+
+        Returns:
+            A function that chunks a file of the requested type.
+
+        Raises:
+            KeyError: If the file type is not supported.
+        """
         return {
             "TEXT": Chunker.__cut_file,
             "MARKDOWN": Chunker.__cut_file,
@@ -19,6 +32,14 @@ class Chunker:
 
     @staticmethod
     def get_chunks(max_chunk_size: int) -> list[MinimalSource]:
+        """Chunk supported files under the raw corpus directory.
+
+        Args:
+            max_chunk_size: Maximum target width for each chunk.
+
+        Returns:
+            Source locations for all chunks found in the corpus.
+        """
         chunks: list[MinimalSource] = []
         files = [path for path in Path("data/raw").rglob("*") if
                  path.name.endswith((".py", ".md", ".txt"))]
@@ -31,6 +52,14 @@ class Chunker:
 
     @staticmethod
     def __get_file_type(file: Path) -> str:
+        """Determine the chunking category from a file extension.
+
+        Args:
+            file: Path whose extension determines its file category.
+
+        Returns:
+            ``PYTHON``, ``MARKDOWN``, or ``TEXT``.
+        """
         if file.name.endswith(".py"):
             return "PYTHON"
         elif file.name.endswith(".md"):
@@ -40,6 +69,15 @@ class Chunker:
 
     @staticmethod
     def __cut_file(file: Path, max_chunk_size: int) -> list[MinimalSource]:
+        """Split a text file at paragraph boundaries with overlapping spans.
+
+        Args:
+            file: Text or Markdown file to split.
+            max_chunk_size: Maximum target width for each chunk.
+
+        Returns:
+            Source locations describing the generated chunks.
+        """
         chunks = []
         try:
             text = FileManager.read_file(file)
@@ -72,6 +110,20 @@ class Chunker:
     @staticmethod
     def __cut_python_file(file: Path, max_chunk_size: int
                           ) -> list[MinimalSource]:
+        """Split top-level Python definitions into bounded source spans.
+
+        If the file cannot be parsed, it is chunked as plain text instead.
+
+        Args:
+            file: Python source file to split.
+            max_chunk_size: Maximum target width for each chunk.
+
+        Returns:
+            Source locations describing the generated chunks.
+
+        Raises:
+            ValueError: If a parsed definition has no end line.
+        """
         try:
             source = FileManager.read_file(file)
         except PermissionError:
